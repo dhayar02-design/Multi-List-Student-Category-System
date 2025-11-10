@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-List Student Category System</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1 class="title">🎓 Multi-List Student Category System</h1>
+    <button id="themeToggle" class="theme-btn">🌗</button>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-category="sports">🏅 Sports</button>
+    <button class="tab" data-category="cultural">🎭 Cultural</button>
+    <button class="tab" data-category="academics">📚 Academics</button>
+  </div>
+
+  <main class="main">
+    <section id="studentList" class="student-list fade-in"></section>
+
+    <section class="form-section slide-up">
+      <h2>Add Student</h2>
+      <form id="studentForm">
+        <input type="text" id="name" placeholder="Student Name" required />
+        <input type="text" id="category" placeholder="Category" required />
+        <input type="text" id="achievement" placeholder="Achievement" />
+        <button type="submit" class="add-btn">Add Student</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Developed by Dhaya R 💫</p>
+  </footer>
+</body>
+</html>
