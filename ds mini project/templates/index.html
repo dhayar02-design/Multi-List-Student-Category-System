@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDENT-SYS v2.0 | Multi-Category Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=VT323:wght@400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="retro-header">
+            <div class="header-bar">
+                <span class="blink">█</span> STUDENT-SYS v2.0 <span class="blink">█</span>
+            </div>
+            <div class="subtitle">Multi-List Student Category System</div>
+        </header>
+
+        <div class="main-menu">
+            <div class="menu-title">
+                <span class="blink">&gt;</span> SELECT CATEGORY <span class="blink">&lt;</span>
+            </div>
+            
+            <div class="category-grid">
+                <div class="category-card sports" onclick="navigateToCategory('sports')">
+                    <div class="card-icon">🏆</div>
+                    <div class="card-title">SPORTS</div>
+                    <div class="card-desc">Athletic Programs</div>
+                </div>
+                
+                <div class="category-card cultural" onclick="navigateToCategory('cultural')">
+                    <div class="card-icon">🎭</div>
+                    <div class="card-title">CULTURAL</div>
+                    <div class="card-desc">Arts & Events</div>
+                </div>
+                
+                <div class="category-card academics" onclick="navigateToCategory('academics')">
+                    <div class="card-icon">📚</div>
+                    <div class="card-title">ACADEMICS</div>
+                    <div class="card-desc">Study Groups</div>
+                </div>
+            </div>
+
+            <div class="system-info">
+                <div class="info-line">
+                    <span class="label">SYSTEM STATUS:</span>
+                    <span class="value blink">ONLINE</span>
+                </div>
+                <div class="info-line">
+                    <span class="label">DATABASE:</span>
+                    <span class="value">EXCEL.XLSX</span>
+                </div>
+                <div class="info-line">
+                    <span class="label">DATA STRUCTURES:</span>
+                    <span class="value">LIST|STACK|QUEUE|LINKED</span>
+                </div>
+            </div>
+        </div>
+
+        <footer class="retro-footer">
+            <div class="footer-text">
+                Press [ENTER] to continue | ESC to exit | F1 for help
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

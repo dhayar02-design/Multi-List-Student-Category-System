@@ -1,0 +1,1 @@
+# Data structures package for student management system

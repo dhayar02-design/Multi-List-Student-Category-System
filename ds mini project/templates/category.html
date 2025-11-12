@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ category }} | STUDENT-SYS v2.0</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=VT323:wght@400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="retro-header">
+            <div class="header-bar">
+                <span class="blink">█</span> {{ category.upper() }} MANAGER <span class="blink">█</span>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="goHome()">HOME</button>
+                <button class="nav-btn" onclick="undoLast()">UNDO</button>
+            </div>
+        </header>
+
+        <div class="control-panel">
+            <div class="panel-section">
+                <h3>&gt; ADD NEW STUDENT</h3>
+                <form id="addStudentForm" class="input-form">
+                    <input type="number" id="studentId" placeholder="ID" required>
+                    <input type="text" id="studentName" placeholder="NAME" required>
+                    <input type="email" id="studentEmail" placeholder="EMAIL" required>
+                    <input type="tel" id="studentPhone" placeholder="PHONE" required>
+                    <button type="submit" class="retro-btn add-btn">ADD STUDENT</button>
+                </form>
+            </div>
+
+            <div class="panel-section">
+                <h3>&gt; SEARCH & FILTER</h3>
+                <div class="search-controls">
+                    <input type="text" id="searchQuery" placeholder="SEARCH BY NAME/EMAIL/ID">
+                    <button class="retro-btn search-btn" onclick="searchStudents()">SEARCH</button>
+                    <button class="retro-btn sort-btn" onclick="sortStudents('name')">SORT BY NAME</button>
+                    <button class="retro-btn sort-btn" onclick="sortStudents('id')">SORT BY ID</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="data-display">
+            <h3>&gt; {{ category.upper() }} STUDENTS DATABASE</h3>
+            <div id="studentsList" class="students-grid"></div>
+            <div id="noResults" class="no-results" style="display: none;">
+                NO STUDENTS FOUND IN {{ category.upper() }} CATEGORY
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <span id="statusMessage">Ready</span>
+            <span class="separator">|</span>
+            <span id="studentCount">0 students</span>
+        </div>
+    </div>
+
+    <script>
+        const currentCategory = '{{ category.lower() }}';
+    </script>
+    <script src="{{ url_for('static', filename='category.js') }}"></script>
+</body>
+</html>
